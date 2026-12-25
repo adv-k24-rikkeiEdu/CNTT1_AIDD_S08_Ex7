@@ -47,3 +47,20 @@
 - Codex đối chiếu dữ liệu và phát hiện tiêu chí 12 sai dù bộ kiểm đã báo đạt. Bỏ dấu “Hà” được “ha”, cũng xuất hiện trong “nhap” ở #1 và #5. Đổi từ khóa thành “Bình” vì Bình phụ trách #6 nhưng tên việc không chứa “binh”.
 - `node check.mjs spec <tệp spec>` sau khi sửa: 7/7. Tính độc lập trên 6 dòng dữ liệu khớp 30/30 truy vấn mong đợi. Đây là đối chiếu dữ liệu, chưa phải chạy tính năng mới.
 - Cần người học duyệt quy tắc khóa lặp ở tiêu chí 30. Lời Hà chỉ yêu cầu báo lỗi khi sai tên, chưa nêu cách xử lý khóa lặp.
+
+
+## 4. Lập plan
+
+- Tên tệp plan: `docs/plans/task-search-filter.md`
+- `node check.mjs plan <tệp plan> <tệp spec>`: 7/7. Công cụ đếm 29/29 tiêu chí có tham số. Đối chiếu nguyên lệnh còn thấy cả GET không tham số ở Task 1 và hai lệnh hồi quy ở Task 5.
+- Task 4 kiểm từng mốc ngày độc lập. Task 5 kiểm cách phối hợp các bộ lọc trên màn hình họp tuần. Dùng cùng người phụ trách ở AC 27 và 28 để chỉ thay đổi điều kiện thời gian.
+- Chưa triển khai tính năng. Cần người học đọc lại các bước và tự duyệt trước khi dùng.
+
+## 5. Số liệu
+
+Bảng đếm lượt gửi và hộp xin quyền thực tế trong Antigravity. Không tính các dòng mô phỏng ở mục 1 thành lượt gửi. Codex soạn tài liệu và đối chiếu trong cùng cuộc trò chuyện.
+
+| Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
+|---|---|---|---|
+| Brainstorm | 0 | 0 | Không |
+| Plan | 0 | 0 | Không |
