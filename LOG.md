@@ -38,3 +38,12 @@
 - Giữ `400 INVALID_QUERY` cho bộ lọc sai hoặc tên lạ (Hà, lượt 8). Phân biệt với `200 []` khi không tìm được việc (Hà, lượt 7 và đề xuất ở lượt 12).
 
 **Đối chiếu trước khi lập spec.** Trên starter, `?done=false` trả #2 đến #6 và `?done=maybe` trả 400. Với `?q=dang nhap` vẫn nhận đủ 6 việc vì `handleListTasks` mới đọc `done`. Đây là ca có thể dùng để phát hiện tính năng còn thiếu.
+
+
+## 3. Duyệt spec
+
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu: 7/7, có 31 tiêu chí và 7 nhóm ca biên.
+- Codex đối chiếu dữ liệu và phát hiện tiêu chí 12 sai dù bộ kiểm đã báo đạt. Bỏ dấu “Hà” được “ha”, cũng xuất hiện trong “nhap” ở #1 và #5. Đổi từ khóa thành “Bình” vì Bình phụ trách #6 nhưng tên việc không chứa “binh”.
+- `node check.mjs spec <tệp spec>` sau khi sửa: 7/7. Tính độc lập trên 6 dòng dữ liệu khớp 30/30 truy vấn mong đợi. Đây là đối chiếu dữ liệu, chưa phải chạy tính năng mới.
+- Cần người học duyệt quy tắc khóa lặp ở tiêu chí 30. Lời Hà chỉ yêu cầu báo lỗi khi sai tên, chưa nêu cách xử lý khóa lặp.
