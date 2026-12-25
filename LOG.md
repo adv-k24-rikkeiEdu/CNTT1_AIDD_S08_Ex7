@@ -45,14 +45,14 @@
 - Tên tệp spec: `docs/specs/task-search-filter.md`
 - `node check.mjs spec <tệp spec>` lần đầu: 7/7, có 31 tiêu chí và 7 nhóm ca biên.
 - Codex đối chiếu dữ liệu và phát hiện tiêu chí 12 sai dù bộ kiểm đã báo đạt. Bỏ dấu “Hà” được “ha”, cũng xuất hiện trong “nhap” ở #1 và #5. Đổi từ khóa thành “Bình” vì Bình phụ trách #6 nhưng tên việc không chứa “binh”.
-- `node check.mjs spec <tệp spec>` sau khi sửa: 7/7. Tính độc lập trên 6 dòng dữ liệu khớp 30/30 truy vấn mong đợi. Đây là đối chiếu dữ liệu, chưa phải chạy tính năng mới.
-- Cần người học duyệt quy tắc khóa lặp ở tiêu chí 30. Lời Hà chỉ yêu cầu báo lỗi khi sai tên, chưa nêu cách xử lý khóa lặp.
+- `node check.mjs spec <tệp spec>` sau khi sửa lần đầu: 7/7. Tính độc lập trên 6 dòng dữ liệu khớp 30/30 truy vấn của bản đầu. Đây là đối chiếu dữ liệu, chưa phải chạy tính năng mới.
+- Trong [lần rà soát tiếp theo](DUYET.md), Codex chạy hai truy vấn đảo thứ tự `done` và thấy API lấy giá trị đầu. Bản cập nhật giữ cách đọc này ở AC 30–31 và bổ sung AC 32–33 về người phụ trách. Đặc tả hiện có 34 tiêu chí, kiểm lại đạt 7/7. Người học chưa duyệt.
 
 
 ## 4. Lập plan
 
 - Tên tệp plan: `docs/plans/task-search-filter.md`
-- `node check.mjs plan <tệp plan> <tệp spec>`: 7/7. Công cụ đếm 29/29 tiêu chí có tham số. Đối chiếu nguyên lệnh còn thấy cả GET không tham số ở Task 1 và hai lệnh hồi quy ở Task 5.
+- `node check.mjs plan <tệp plan> <tệp spec>`: 7/7. Công cụ đếm 32/32 tiêu chí có tham số. Đối chiếu nguyên lệnh còn thấy cả GET không tham số ở Task 1 và hai lệnh hồi quy ở Task 5.
 - Task 4 kiểm từng mốc ngày độc lập. Task 5 kiểm cách phối hợp các bộ lọc trên màn hình họp tuần. Dùng cùng người phụ trách ở AC 27 và 28 để chỉ thay đổi điều kiện thời gian.
 - Chưa triển khai tính năng. Cần người học đọc lại các bước và tự duyệt trước khi dùng.
 

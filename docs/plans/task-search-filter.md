@@ -2,7 +2,7 @@
 
 # Kế hoạch mở rộng GET /tasks
 
-Bản tham khảo của Codex. Chỉ bắt đầu triển khai sau khi người học duyệt đặc tả, nhất là cách xử lý khóa lặp.
+Bản tham khảo của Codex. Chỉ bắt đầu triển khai sau khi người học duyệt đặc tả.
 
 Các lệnh dưới đây chạy tại gốc repo. Mã #n chỉ một đối tượng đầy đủ. Đọc dãy mã từ trái sang phải để kiểm cả thứ tự. Các test tự động dùng `startApp` với dữ liệu riêng và đóng app sau mỗi ca.
 
@@ -18,7 +18,7 @@ Các lệnh dưới đây chạy tại gốc repo. Mã #n chỉ một đối tư
 - Produces: `parseTaskQuery` phân biệt giá trị hợp lệ với lỗi đầu vào. Route trả `400 INVALID_QUERY` trước khi lọc nếu phân tích thất bại.
 
 - [ ] **Step 1**. Ghi ca hồi quy cho mảng gốc, hai giá trị done, cờ sai, tên lạ và khóa lặp. Chạy trước để thấy tên gõ sai hiện bị bỏ qua.
-- [ ] **Step 2**. Duyệt từng khóa, chỉ cho phép năm tên trong spec. Từ chối khóa lặp theo AC 30 nếu đã được duyệt. Không coi false là thiếu giá trị.
+- [ ] **Step 2**. Duyệt từng khóa, chỉ cho phép năm tên trong spec. Đọc từng khóa bằng `get` để lấy giá trị đầu. Kiểm cả hai thứ tự của done theo AC 30 và 31. Không coi false là thiếu giá trị.
 - [ ] **Step 3**. Gọi bộ phân tích ở đầu `handleListTasks`. Giữ `sendJson` và cấu trúc lỗi cũ.
 
 Run: `node scripts/try-request.js GET /tasks`  
@@ -37,7 +37,10 @@ Run: `node scripts/try-request.js GET "/tasks?assignee=3"`
 Expected: HTTP 400, mã `INVALID_QUERY`. (AC 5)
 
 Run: `node scripts/try-request.js GET "/tasks?done=true&done=false"`  
-Expected: HTTP 400, mã `INVALID_QUERY`. (AC 30)
+Expected: HTTP 200, việc #1. (AC 30)
+
+Run: `node scripts/try-request.js GET "/tasks?done=false&done=true"`  
+Expected: HTTP 200, việc #2, #3, #4, #5, #6. (AC 31)
 
 ### Task 2: Tìm cụm từ tiếng Việt trong title
 
@@ -160,7 +163,7 @@ Expected: HTTP 400, mã `INVALID_QUERY`. (AC 25)
 
 - [ ] **Step 1**. Tạo dữ liệu riêng với hai việc trùng cụm tên nhưng khác trạng thái và một việc chưa có hạn. Gửi truy vấn kết hợp, so sánh sâu cả mảng kết quả và `readTasks()` trước và sau.
 - [ ] **Step 2**. Ghi vào dòng GET /tasks trong bảng API năm tham số, cách bỏ tìm tên, mốc ngày, khóa lạ và ví dụ lọc cuộc họp. Không thêm route.
-- [ ] **Step 3**. Đối chiếu AC 27 với AC 28. Việc #4 biến mất khi giới hạn tuần vì chưa có hạn.
+- [ ] **Step 3**. Đối chiếu AC 27 với AC 28. Việc #4 biến mất khi giới hạn tuần vì chưa có hạn. Đổi sang Nam ở AC 32, phải thấy #3. Đối chiếu AC 26 và 33 để bắt lỗi bỏ qua người phụ trách khi đã nhập từ khóa.
 
 Run: `node scripts/try-request.js GET "/tasks?q=dang nhap&assignee_id=3&done=false&due_from=2026-12-10&due_to=2026-12-14"`  
 Expected: HTTP 200, việc #5. (AC 26)
@@ -171,8 +174,14 @@ Expected: HTTP 200, việc #4. (AC 27)
 Run: `node scripts/try-request.js GET "/tasks?assignee_id=1&done=false&due_from=2026-12-14&due_to=2026-12-20"`  
 Expected: HTTP 200, `[]`. (AC 28)
 
+Run: `node scripts/try-request.js GET "/tasks?assignee_id=2&done=false&due_from=2026-12-14&due_to=2026-12-20"`  
+Expected: HTTP 200, việc #3. (AC 32)
+
+Run: `node scripts/try-request.js GET "/tasks?q=dang nhap&assignee_id=2&done=false&due_from=2026-12-10&due_to=2026-12-14"`  
+Expected: HTTP 200, `[]`. (AC 33)
+
 Run: `npm run check`  
-Expected: Kiểm tên 0 lỗi, 6 test có sẵn và các test mới đều qua, 0 thất bại. (AC 31)
+Expected: Kiểm tên 0 lỗi, 6 test có sẵn và các test mới đều qua, 0 thất bại. (AC 34)
 
 Run: `git status --short data/`  
-Expected: Không in dòng nào. (AC 31)
+Expected: Không in dòng nào. (AC 34)

@@ -1,6 +1,6 @@
 # Tìm kiếm và lọc việc trên GET /tasks
 
-Bản tham khảo do Codex soạn ngày 25/12/2026 · Chờ người học duyệt.
+Bản tham khảo do Codex soạn ngày 25/12/2026 · Bản sau rà soát của AI, chờ người học duyệt.
 
 ## User story
 
@@ -18,7 +18,7 @@ Hà tiếp tục gọi `GET /tasks`. Mỗi việc trả về giữ nguyên `id`,
 | `due_from` | Hạn từ ngày này trở đi, kể cả ngày đầu. |
 | `due_to` | Hạn đến hết ngày này. Chỉ cần một trong hai mốc là loại việc chưa đặt hạn. |
 
-Ngày phải có thật, đúng dạng `YYYY-MM-DD` và mốc đầu không sau mốc cuối. Kiểm tra đủ tham số trước khi tìm. Tên lạ, giá trị sai và bộ lọc rỗng ngoài `q` đều trả HTTP 400 với `error.code` bằng `INVALID_QUERY`. Đề xuất thêm quy tắc mỗi khóa chỉ xuất hiện một lần để tránh hiểu sai hai giá trị mâu thuẫn. Quy tắc này cần người học xác nhận.
+Ngày phải có thật, đúng dạng `YYYY-MM-DD` và mốc đầu không sau mốc cuối. Kiểm tra đủ tham số trước khi tìm. Tên lạ, giá trị sai và bộ lọc rỗng ngoài `q` đều trả HTTP 400 với `error.code` bằng `INVALID_QUERY`. Khi một khóa xuất hiện nhiều lần, dùng giá trị đầu tiên như cách `done` đang hoạt động. Đây là lựa chọn để giữ tương thích với API hiện có.
 
 ## Tiêu chí chấp nhận
 
@@ -53,8 +53,11 @@ Các lệnh chạy từ gốc repo trên bản sao sáu việc trong `data/tasks
 27. Việc của Linh khi không giới hạn ngày — `node scripts/try-request.js GET "/tasks?assignee_id=1&done=false"` → HTTP 200, việc #4.
 28. Việc của Linh trong tuần họp — `node scripts/try-request.js GET "/tasks?assignee_id=1&done=false&due_from=2026-12-14&due_to=2026-12-20"` → HTTP 200, `[]`.
 29. Từ khóa không khớp không che lỗi — `node scripts/try-request.js GET "/tasks?q=xyz&done="` → HTTP 400, mã `INVALID_QUERY`.
-30. Gõ lặp bộ lọc — `node scripts/try-request.js GET "/tasks?done=true&done=false"` → HTTP 400, mã `INVALID_QUERY`.
-31. Hồi quy — `npm run check` → Kiểm tên 0 lỗi, mọi test đều qua. `git status --short data/` không in gì.
+30. Giữ giá trị đầu khi lặp khóa — `node scripts/try-request.js GET "/tasks?done=true&done=false"` → HTTP 200, việc #1.
+31. Đảo thứ tự hai giá trị — `node scripts/try-request.js GET "/tasks?done=false&done=true"` → HTTP 200, việc #2, #3, #4, #5, #6.
+32. Tuần họp của Nam — `node scripts/try-request.js GET "/tasks?assignee_id=2&done=false&due_from=2026-12-14&due_to=2026-12-20"` → HTTP 200, việc #3.
+33. Từ khóa trùng nhưng khác người — `node scripts/try-request.js GET "/tasks?q=dang nhap&assignee_id=2&done=false&due_from=2026-12-10&due_to=2026-12-14"` → HTTP 200, `[]`.
+34. Hồi quy — `npm run check` → Kiểm tên 0 lỗi, mọi test đều qua. `git status --short data/` không in gì.
 
 ## Ngoài phạm vi
 
